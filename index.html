@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Basketball Hub</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background-color: #0f172a;
+            color: white;
+        }
+
+        nav {
+            background: orange;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: black;
+            margin: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(to right, #111, #1e293b);
+        }
+
+        section {
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        h2 {
+            color: orange;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+            width: 250px;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: orange;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        input {
+            padding: 10px;
+            width: 250px;
+        }
+
+        footer {
+            background: #020617;
+            padding: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#rules">Rules</a>
+    <a href="#players">Players</a>
+    <a href="#fact">Fact</a>
+    <a href="#chatbot">Chatbot</a>
+</nav>
+
+<header>
+    <h1>🏀 Basketball Hub</h1>
+    <p>Created by Emaan Khan</p>
+</header>
+
+<section id="about">
+    <h2>About Basketball</h2>
+    <p>
+    Basketball is one of the most popular and exciting sports in the world. It is played between two teams, each trying to score points by shooting a ball through a hoop placed at a height. The game is fast-paced and requires teamwork, strategy, and quick decision-making.
+    </p>
+</section>
+
+<section id="rules">
+    <h2>Basic Rules</h2>
+    <p>
+    Basketball has important rules that ensure fair play. Players must dribble the ball while moving, avoid fouls, and try to score within the time limit.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Dribbling</h3>
+            <p>You must bounce the ball while moving.</p>
+        </div>
+
+        <div class="card">
+            <h3>Scoring</h3>
+            <p>2 or 3 points depending on distance.</p>
+        </div>
+
+        <div class="card">
+            <h3>Fouls</h3>
+            <p>Illegal contact leads to penalties.</p>
+        </div>
+    </div>
+</section>
+
+<section id="players">
+    <h2>Famous Players</h2>
+
+    <div class="cards">
+        <div class="card">
+            <img src="https://cdn.nba.com/headshots/nba/latest/1040x760/2544.png">
+            <h3>LeBron James</h3>
+            <p>One of the greatest players ever.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png">
+            <h3>Stephen Curry</h3>
+            <p>Known for incredible shooting skills.</p>
+        </div>
+    </div>
+</section>
+
+<section id="fact">
+    <h2>Basketball Fact</h2>
+    <p>Click below to learn something new!</p>
+
+    <button onclick="showFact()">Show Fact 🏀</button>
+    <h3 id="factText"></h3>
+</section>
+
+<section id="chatbot">
+    <h2>Basketball Chatbot</h2>
+    <p>Ask a basketball question:</p>
+
+    <input type="text" id="userInput" placeholder="Type your question...">
+    <button onclick="chat()">Ask</button>
+
+    <h3 id="chatResponse"></h3>
+</section>
+
+<footer>
+    <p>© 2026 Basketball Website | Emaan Khan</p>
+</footer>
+
+<script>
+function showFact() {
+    let facts = [
+        "Basketball was invented in 1891 by Dr. James Naismith.",
+        "The first basketball games used a soccer ball.",
+        "The NBA was founded in 1946.",
+        "A basketball team has 5 players on the court.",
+        "Michael Jordan is one of the most famous players ever."
+    ];
+
+    let randomFact = facts[Math.floor(Math.random() * facts.length)];
+    document.getElementById("factText").innerHTML = randomFact;
+}
+
+function chat() {
+    let input = document.getElementById("userInput").value.toLowerCase().trim();
+    let response = "";
+
+    if (input.includes("invent") || input.includes("who made") || input.includes("history")) {
+        response = "Basketball was invented by Dr. James Naismith in 1891.";
+    }
+    else if (input.includes("rule") || input.includes("how to play")) {
+        response = "Basketball rules include dribbling, scoring in a hoop, and avoiding fouls.";
+    }
+    else if (input.includes("player") || input.includes("famous") || input.includes("best")) {
+        response = "Famous players include LeBron James, Stephen Curry, and Michael Jordan.";
+    }
+    else if (input.includes("lebron")) {
+        response = "LeBron James is known for his strength, leadership, and skill.";
+    }
+    else if (input.includes("curry")) {
+        response = "Stephen Curry is famous for his three-point shooting.";
+    }
+    else if (input.includes("team") || input.includes("how many players")) {
+        response = "Each team has 5 players on the court.";
+    }
+    else if (input.includes("score") || input.includes("points")) {
+        response = "You score by shooting the ball into the hoop (2 or 3 points).";
+    }
+    else if (input === "") {
+        response = "Type a question first!";
+    }
+    else {
+        response = "That sounds like a basketball question! Try asking about rules, players, or history.";
+    }
+
+    document.getElementById("chatResponse").innerHTML = response;
+}
+</script>
+
+</body>
+</html>
